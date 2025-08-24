@@ -2231,142 +2231,239 @@ a:focus {
 
 
 /*******************************/
-/********* Footer CSS **********/
+/********** Footer CSS *********/
 /*******************************/
 .footer {
     position: relative;
-    margin-top: 45px;
-    padding-top: 90px;
-    background: rgba(0, 0, 0, .04);
+    width: 100%;
+    padding: 60px 0 30px;
+    background: #2a0a36;
+    color: #ffffff;
 }
 
-.footer .footer-contact,
-.footer .footer-link,
-.footer .footer-newsletter {
-    position: relative;
-    margin-bottom: 45px;
-    color: #454545;
-}
-
-.footer .footer-contact h2,
-.footer .footer-link h2,
-.footer .footer-newsletter h2 {
-    position: relative;
-    margin-bottom: 30px;
-    padding-bottom: 10px;
+.footer h2 {
+    color: #ffffff;
     font-size: 22px;
-    font-weight: 700;
-    color: #d41276;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
 }
 
-.footer .footer-contact h2::after,
-.footer .footer-link h2::after,
-.footer .footer-newsletter h2::after {
-    position: absolute;
+.footer h2::after {
     content: "";
-    width: 45px;
-    height: 2px;
-    bottom: 0;
+    position: absolute;
     left: 0;
+    bottom: 0;
+    width: 50px;
+    height: 2px;
     background: #d41276;
 }
 
-.footer .footer-link a {
-    display: block;
-    margin-bottom: 10px;
-    color: #454545;
-    transition: .3s;
+.footer-contact p {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
 }
 
-.footer .footer-link a::before {
-    position: relative;
-    content: "\f105";
-    font-family: "Font Awesome 5 Free";
-    font-weight: 900;
+.footer-link-item {
+    color: #ffffff;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+}
+
+.footer-link-item i {
     margin-right: 10px;
     color: #d41276;
 }
 
-.footer .footer-link a:hover {
+.footer-link-item:hover {
     color: #d41276;
-    letter-spacing: 1px;
+    transform: translateX(5px);
 }
 
-.footer .footer-contact p i {
-    width: 25px;
-    color: #d41276;
-}
-
-.footer .footer-social {
-    position: relative;
+.footer-social {
     margin-top: 20px;
     display: flex;
+    gap: 15px;
 }
 
-.footer .footer-social a {
-    display: inline-block;
-    margin-right: 5px;
-    width: 35px;
-    height: 35px;
+.social-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #d41276;
-    border-radius: 35px;
-    font-size: 16px;
+    font-size: 18px;
+    color: white;
+    transition: all 0.3s;
+}
+
+.social-icon:hover {
+    transform: translateY(-3px) scale(1.1);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.whatsapp { background: #25D366; }
+.facebook { background: #3b5998; }
+.youtube { background: #FF0000; }
+.instagram { 
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-link {
     color: #ffffff;
-}
-
-.footer .footer-social a:hover {
-    background: #d41276;
-}
-
-.footer .footer-social a:last-child {
-    margin: 0;
-}
-
-.footer .footer-newsletter .form {
+    margin-bottom: 12px;
+    text-decoration: none;
+    transition: all 0.3s;
     position: relative;
-    width: 100%;
+    padding-left: 15px;
 }
 
-.footer .footer-newsletter input {
-    height: 60px;
-    background: transparent;
-    border: 1px solid #d41276;
-    border-radius: 5px;
-}
-
-.footer .footer-newsletter .btn {
+.footer-link::before {
+    content: "\f105";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
     position: absolute;
-    top: 8px;
-    right: 8px;
-    height: 44px;
-    padding: 8px 20px;
+    left: 0;
+    color: #d41276;
+    transition: all 0.3s;
+}
+
+.footer-link:hover {
+    color: #d41276;
+    transform: translateX(5px);
+}
+
+.footer-link:hover::before {
+    left: 5px;
+}
+
+.footer-cta {
+    background: rgba(255,255,255,0.05);
+    padding: 30px;
+    border-radius: 15px;
+    height: auto; /* Cambiado de 100% a auto */
+    display: flex;
+    flex-direction: column;
+}
+
+.cta-content {
+    display: flex;
+    flex-direction: column;
+    height: auto; /* Aseguramos que no fuerce altura */
+}
+
+.cta-benefits {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+    flex-grow: 1;
+}
+
+.cta-benefits li {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.cta-benefits i {
+    color: #d41276;
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+.highlight-text {
+    font-size: 18px;
+    color: #d41276;
+    margin: 15px 0;
+    font-weight: 600;
+}
+
+.small-text {
     font-size: 14px;
-    font-weight: 700;
+    opacity: 0.8;
+    margin-bottom: 20px;
 }
 
-.footer .copyright {
-    position: relative;
-    width: 100%;
-    padding: 30px 0;
-    text-align: center;
-    background: #ffffff;
-}
-
-.footer .copyright p {
-    margin: 0;
+.cta-btn {
     display: inline-block;
-    color: #454545;
+    background: #d41276;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    text-align: center;
+    margin-top: 20px; /* Añadido margen superior */
+    border: none;
+    width: 100%;
 }
 
-.footer .copyright p a {
-    color: #d41276;
+.cta-btn:hover {
+    background: #b31065;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(212, 18, 118, 0.3);
 }
 
-.footer .copyright p a:hover {
-    color: #d41276;
+/* Responsive */
+@media (max-width: 991px) {
+    .footer {
+        padding: 50px 0 30px;
+    }
+    
+    .footer-cta {
+        margin-top: 30px;
+    }
+}
+
+@media (max-width: 767px) {
+    .footer {
+        padding: 40px 0 30px;
+    }
+    
+    .footer-contact, .footer-links {
+        margin-bottom: 30px;
+    }
+    
+    .footer h2 {
+        font-size: 20px;
+    }
+    
+    .footer-cta {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 575px) {
+    .footer {
+        padding: 30px 0;
+    }
+    
+    .footer h2 {
+        font-size: 18px;
+    }
+    
+    .footer-link, .footer-link-item {
+        font-size: 14px;
+    }
+    
+    .cta-btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+    
+    .footer-social {
+        justify-content: center;
+    }
 }
 
 
@@ -3620,6 +3717,185 @@ a:focus {
     .btn-reserva {
         padding: 8px 15px;
         font-size: 14px;
+    }
+}
+
+
+
+/*******************************/
+/******* New Courses CSS *******/
+/*******************************/
+.new-courses {
+    position: relative;
+    padding: 80px 0;
+    background: #f9f3f7;
+}
+
+.new-courses-carousel {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 20px;
+    padding: 20px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.new-course-card {
+    flex: 0 0 300px;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    scroll-snap-align: center;
+}
+
+.new-course-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(212, 18, 118, 0.2);
+}
+
+.new-city-thumbnail {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.new-city-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.new-course-card:hover .new-city-thumbnail img {
+    transform: scale(1.05);
+}
+
+.new-date-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #d41276;
+    font-size: 18px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.new-course-content {
+    padding: 20px;
+}
+
+.new-course-content h3 {
+    color: #2a0a36;
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.new-course-content .new-date {
+    color: #d41276;
+    font-weight: 600;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.new-course-details p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.new-course-details i {
+    margin-right: 8px;
+    color: #25D366;
+}
+
+.new-btn-reserva {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #d41276;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    width: 100%;
+    text-align: center;
+}
+
+.new-btn-reserva:hover {
+    background: #128C7E;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    color: white;
+}
+
+/* Hide Scrollbar but keep functionality */
+.new-courses-carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.new-courses-carousel {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .new-courses {
+        padding: 60px 0;
+    }
+    
+    .new-city-thumbnail {
+        height: 180px;
+    }
+    
+    .new-course-card {
+        flex: 0 0 280px;
+    }
+}
+
+@media (max-width: 767px) {
+    .new-courses {
+        padding: 50px 0;
+    }
+    
+    .new-course-content h3 {
+        font-size: 20px;
+    }
+    
+    .new-course-card {
+        flex: 0 0 260px;
+    }
+}
+
+@media (max-width: 575px) {
+    .new-city-thumbnail {
+        height: 160px;
+    }
+    
+    .new-course-content {
+        padding: 15px;
+    }
+    
+    .new-btn-reserva {
+        padding: 8px 15px;
+        font-size: 14px;
+    }
+    
+    .new-course-card {
+        flex: 0 0 240px;
     }
 }
 

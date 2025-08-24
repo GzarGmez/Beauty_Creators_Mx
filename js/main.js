@@ -14,7 +14,6 @@
         return false;
     });
     
-    
     // Sticky Navbar
     $(window).scroll(function () {
         if ($(this).scrollTop() > 0) {
@@ -24,25 +23,21 @@
         }
     });
     
-    
     // Dropdown on mouse hover
-    $(document).ready(function () {
-        function toggleNavbarMethod() {
-            if ($(window).width() > 992) {
-                $('.navbar .dropdown').on('mouseover', function () {
-                    $('.dropdown-toggle', this).trigger('click');
-                }).on('mouseout', function () {
-                    $('.dropdown-toggle', this).trigger('click').blur();
-                });
-            } else {
-                $('.navbar .dropdown').off('mouseover').off('mouseout');
-            }
+    function toggleNavbarMethod() {
+        if ($(window).width() > 992) {
+            $('.navbar .dropdown').on('mouseover', function () {
+                $('.dropdown-toggle', this).trigger('click');
+            }).on('mouseout', function () {
+                $('.dropdown-toggle', this).trigger('click').blur();
+            });
+        } else {
+            $('.navbar .dropdown').off('mouseover').off('mouseout');
         }
-        toggleNavbarMethod();
-        $(window).resize(toggleNavbarMethod);
-    });
+    }
+    toggleNavbarMethod();
+    $(window).resize(toggleNavbarMethod);
 
-    
     // Main carousel
     $(".carousel .owl-carousel").owlCarousel({
         autoplay: true,
@@ -52,35 +47,70 @@
         smartSpeed: 300,
         dots: false,
         loop: true,
-        nav : false
+        nav: false
     });
     
-    // Modal Video
-$(document).ready(function(){
-    // Inicializar modal de video
-    var $videoSrc;  
-    $('.btn-play').click(function() {
-        $videoSrc = $(this).data("src");
+    // Testimonials carousel
+    $(".testimonials-carousel").owlCarousel({
+        center: true,
+        autoplay: true,
+        dots: true,
+        loop: true,
+        responsive: {
+            0:{ items:1 },
+            576:{ items:1 },
+            768:{ items:2 },
+            992:{ items:3 }
+        }
     });
     
-    $('#videoModal').on('show.bs.modal', function(){
-        $("#videoModal iframe").attr('src', $videoSrc);
+    // COURSES CAROUSEL - SIMPLIFICADO Y FUNCIONAL
+    $('.courses-carousel').owlCarousel({
+        loop: true,
+        autoplay: true,
+        autoplayTimeout: 5000,
+        autoplayHoverPause: true,
+        margin: 20,
+        nav: true,
+        dots: false,
+        responsive: {
+            0: { items: 1 },
+            576: { items: 2 },
+            992: { items: 3 }
+        }
     });
-    
-    $('#videoModal').on('hide.bs.modal', function(){
-        $("#videoModal iframe").attr('src', '');
-    });
-    
-    // Pausar video al cerrar el modal
-    $('#videoModal').on('hidden.bs.modal', function(){
-        $("#videoModal iframe").attr('src', '');
-    });
-});
-    
 
+    // SOLUCIÓN DEFINITIVA PARA VIDEOS - MÁS ROBUSTA
+    $(document).on('click', '.btn-play', function(e) {
+        e.preventDefault();
+        var videoSrc = $(this).data('src');
+        $('#videoModal').data('video-src', videoSrc);
+    });
 
+    $('#videoModal').on('show.bs.modal', function() {
+        // Limpiar completamente primero
+        var $iframe = $(this).find('iframe');
+        $iframe.attr('src', '');
+        
+        // Esperar a que el modal esté completamente mostrado
+        setTimeout(function() {
+            var videoSrc = $('#videoModal').data('video-src');
+            if (videoSrc) {
+                $iframe.attr('src', videoSrc);
+            }
+        }, 300);
+    });
 
-    
+    $('#videoModal').on('hide.bs.modal', function() {
+        // Detener el video inmediatamente
+        var $iframe = $(this).find('iframe');
+        var tempSrc = $iframe.attr('src');
+        $iframe.attr('src', '');
+        
+        // Limpiar datos
+        $(this).removeData('video-src');
+    });
+
     // Date and time picker
     $('#date').datetimepicker({
         format: 'L'
@@ -89,103 +119,4 @@ $(document).ready(function(){
         format: 'LT'
     });
 
-
-    // Testimonials carousel
-    $(".testimonials-carousel").owlCarousel({
-        center: true,
-        autoplay: true,
-        dots: true,
-        loop: true,
-        responsive: {
-            0:{
-                items:1
-            },
-            576:{
-                items:1
-            },
-            768:{
-                items:2
-            },
-            992:{
-                items:3
-            }
-        }
-    });
-    
-    
-    // Related post carousel
-    $(".related-slider").owlCarousel({
-        autoplay: true,
-        dots: false,
-        loop: true,
-        nav : true,
-        navText : [
-            '<i class="fa fa-angle-left" aria-hidden="true"></i>',
-            '<i class="fa fa-angle-right" aria-hidden="true"></i>'
-        ],
-        responsive: {
-            0:{
-                items:1
-            },
-            576:{
-                items:1
-            },
-            768:{
-                items:2
-            }
-        }
-    });
-    
-    // Inicializar carrusel (requiere jQuery y Owl Carousel)
-$(document).ready(function(){
-    $('.city-carousel').owlCarousel({
-        loop: true,
-        autoplay: true,
-        autoplayTimeout: 3000,
-        responsive: {
-            0: { items: 1 },
-            768: { items: 2 },
-            992: { items: 3 }
-        }
-    });
-    
-    // Efecto al hacer hover en tarjetas
-    $('.date-card').hover(
-        function() { $(this).find('.date-icon i').css('animation', 'none'); },
-        function() { $(this).find('.date-icon i').css('animation', 'pulse 2s infinite'); }
-    );
-});
-
-
-
-$(document).ready(function(){
-    $('.courses-carousel').owlCarousel({
-        loop: true,
-        autoplay: true,
-        autoplayTimeout: 3000,
-        nav: true, // Flechas de navegación
-        dots: false, // Oculta puntos si no los quieres
-        responsive: {
-            0: { 
-                items: 1,
-                margin: 10
-            },
-            576: {
-                items: 2,
-                margin: 15
-            },
-            992: {
-                items: 3,
-                margin: 20
-            },
-            1200: {
-                items: 4,
-                margin: 25
-            }
-        }
-    });
-});
-
-    
 })(jQuery);
-
